@@ -1,0 +1,220 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#600000"><title>Memo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23600000'/><rect x='16' y='18' width='32' height='5' rx='2.5' fill='white'/><rect x='16' y='30' width='32' height='5' rx='2.5' fill='white'/><rect x='16' y='42' width='20' height='5' rx='2.5' fill='white'/></svg>">
+<style>
+:root{--bg:#f5f4f2;--card:#fff;--ink:#1d1a1a;--sub:#6f6866;--dim:#a49d9b;--ln:#e9e5e3;--tint:#f6eeee;--wine:#600000;--wine2:#f3e4e4;--good:#2f7a52;--goodw:#e4f1e9;--neg:#b42318;--negw:#fbe9e7;--sh:0 1px 2px rgba(40,10,10,.04),0 8px 24px rgba(40,10,10,.05);--r:16px;--f:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+button,input,textarea{font:inherit;color:inherit}
+.hide{display:none!important}
+.mut{color:var(--sub)}.neg{color:var(--neg);font-size:13px;min-height:1em;margin:6px 0 0}.ok{color:var(--good);font-size:13px;min-height:1em;margin:6px 0 0}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;letter-spacing:-.2px}
+.brand i{width:22px;height:22px;border-radius:7px;background:var(--wine);display:inline-flex;flex-direction:column;justify-content:center;gap:3px;padding:0 5px}
+.brand i b{height:2.5px;background:#fff;border-radius:2px;display:block}.brand i b:last-child{width:62%}
+.cen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.lk{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:32px 28px;width:min(360px,100%)}
+.lk.wide{width:min(520px,100%);text-align:left}
+.in{width:100%;padding:11px 12px;border:1px solid var(--ln);border-radius:10px;font-size:15px;background:#fff}
+.in:focus,textarea:focus{outline:2px solid var(--wine2);border-color:var(--wine)}
+.lk .in{margin:12px 0 0}
+.pb{width:100%;padding:11px;border:0;border-radius:10px;background:var(--wine);color:#fff;font-weight:600;cursor:pointer;margin-top:12px}
+.pb:disabled{opacity:.55;cursor:default}
+.sb{border:1px solid var(--ln);background:var(--card);color:var(--sub);border-radius:9px;padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.sb:hover{border-color:#d6cfcc;color:var(--ink)}
+.lbl{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margin:16px 0 0}
+.box{border-radius:12px;padding:12px 14px;font-size:13px;margin:16px 0 0}
+.box.w{background:var(--negw);color:#7a1a12}.box.g{background:#f7f5f4;color:var(--sub)}
+.box ol{margin:6px 0 0;padding-left:18px}.box li{margin:2px 0}
+a{color:var(--wine)}
+header{position:sticky;top:0;z-index:5;background:rgba(245,244,242,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.hw{max-width:820px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.sp{flex:1}.meta{font-size:13px;color:var(--sub);white-space:nowrap}
+.mk{display:inline-block;width:3px;height:3px;border-radius:50%;background:#b5b5b5;margin-left:5px;vertical-align:middle}
+.wrap{max-width:820px;margin:0 auto;padding:20px 18px 60px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=date].in{width:auto;padding:8px 10px;font-size:14px}
+textarea{width:100%;min-height:180px;resize:vertical;padding:12px;border:1px solid var(--ln);border-radius:12px;background:#fff;font-size:15px;line-height:1.7;margin-top:10px}
+.act{display:flex;gap:8px;align-items:center;margin-top:10px}.act .pb{width:auto;padding:9px 20px;margin:0}
+.lh{display:flex;align-items:center;gap:10px;margin:22px 0 10px}.lh h2{font-size:15px;margin:0}.lh .in{width:min(220px,50%);padding:7px 10px;font-size:13.5px;margin-left:auto}
+.it{background:var(--card);border-radius:14px;box-shadow:var(--sh);padding:14px 18px;margin-bottom:10px}
+.ih{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub)}.ih b{color:var(--ink);font-size:14px}
+.tag{font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--wine2);color:var(--wine)}
+.ib{white-space:pre-wrap;margin-top:8px;font-size:15px;line-height:1.75}
+.lnk{border:0;background:none;color:var(--dim);font-size:12.5px;cursor:pointer;padding:2px 4px;border-radius:6px}.lnk:hover{color:var(--ink);background:#f1eeec}
+.emp{text-align:center;color:var(--dim);padding:28px 0}
+details.card summary{cursor:pointer;font-weight:600;font-size:14px}
+details .sec{margin-top:14px;padding-top:14px;border-top:1px solid var(--ln)}
+details .sec .in{margin-top:8px}details .sec .pb{width:auto;padding:8px 18px}
+.ban{background:var(--negw);color:var(--neg);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:13.5px}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.td label{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f3f0ee;cursor:pointer}.td label:last-child{border-bottom:0}
+.td label input{width:17px;height:17px;accent-color:var(--wine)}.td .dn{color:var(--dim);text-decoration:line-through}
+.nt{font-size:13.5px;color:var(--ink)}.nt ul{margin:0;padding-left:18px}.nt p{margin:0}
+.nt small{display:block;color:var(--dim);font-size:12px;margin-top:10px}
+</style></head><body>
+<div id="boot" class="cen"><p class="mut">불러오는 중…</p></div>
+
+<div id="lock" class="cen hide"><div class="lk"><div class="brand" style="justify-content:center;margin-bottom:6px"><i><b></b><b></b><b></b></i>Memo</div><p id="lmsg" class="mut" style="font-size:13px;margin:6px 0 0">비밀번호를 입력해 줘</p><input id="pw" class="in" type="password" autocomplete="off" aria-label="비밀번호"><button id="ob" class="pb" type="button">열기</button><p id="lerr" class="neg"></p></div></div>
+
+<div id="setup" class="cen hide"><div class="lk wide"><div class="brand" style="margin-bottom:4px"><i><b></b><b></b><b></b></i>Memo · 처음 설정</div>
+<p class="mut" style="font-size:13px;margin:4px 0 0">비밀번호를 정하면 이 페이지의 모든 기록이 그 비밀번호로만 열려. 비밀번호는 어디에도 저장되지 않아.</p>
+<label class="lbl" for="p1">비밀번호</label><input id="p1" class="in" type="password" autocomplete="new-password" style="margin-top:6px">
+<label class="lbl" for="p2">비밀번호 한 번 더</label><input id="p2" class="in" type="password" autocomplete="new-password" style="margin-top:6px">
+<p class="mut" style="font-size:12.5px;margin:8px 0 0">14자 이상, 띄어쓰기 섞인 문장처럼 길게 정하는 걸 권장해. (최소 10자)</p>
+<div class="box w"><b>잊어버리면 복구할 방법이 없어.</b> 나도, GitHub도 못 열어. 꼭 외울 수 있는 걸로 정해 줘.</div>
+<label class="lbl" for="t1">GitHub 토큰 (이 브라우저에서 쓰기용)</label><input id="t1" class="in" type="password" autocomplete="off" placeholder="github_pat_…" style="margin-top:6px">
+<div class="box g">토큰 만드는 법
+<ol><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub → Fine-grained token 새로 만들기</a></li>
+<li>Repository access: <b>Only select repositories</b> → <b id="rn">memo</b> 하나만</li>
+<li>Permissions → Repository permissions → <b>Contents: Read and write</b> (나머지는 그대로)</li>
+<li>만료 기간을 고르고 Generate → 복사해서 위에 붙여 넣기</li></ol>
+토큰은 이 브라우저에만, 비밀번호로 암호화해서 보관돼. 만료되면 열고 나서 설정에서 새로 넣으면 돼.</div>
+<button id="sbtn" class="pb" type="button">설정 완료</button><p id="serr" class="neg"></p></div></div>
+
+<div id="app" class="hide"></div>
+
+<template id="tm"><header><div class="hw"><div class="brand"><i><b></b><b></b><b></b></i>Memo</div><div class="sp"></div><div class="meta" id="hd"></div><button type="button" class="sb" id="lkb">잠그기</button></div></header>
+<div class="wrap"><div id="ban" class="ban hide"></div>
+<section class="card" id="cmp"><h2 id="ch">새 기록</h2><div class="row"><input id="dt" class="in" type="date" aria-label="날짜"></div><textarea id="tx" placeholder="오늘은…" aria-label="본문"></textarea><div class="act"><button type="button" class="pb" id="sv">저장</button><button type="button" class="sb hide" id="cc">취소</button><span id="cm" class="mut" style="font-size:13px"></span></div></section>
+<section class="card hide" id="tk"><h2>이 브라우저에서 쓰려면 토큰이 필요해</h2><p class="mut" style="font-size:13px;margin:0">읽기는 지금도 돼. 쓰기·수정은 이 저장소 전용 GitHub 토큰을 한 번 넣으면 이 브라우저에서 계속 돼.</p><div class="box g" style="margin-top:10px"><ol style="margin:0"><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Fine-grained token 새로 만들기</a></li><li>Only select repositories → <b class="rnm">memo</b></li><li>Contents: Read and write</li><li>Generate → 복사해서 아래에 붙여 넣기</li></ol></div><input id="tki" class="in" type="password" autocomplete="off" placeholder="github_pat_…" style="margin-top:10px"><div class="act"><button type="button" class="pb" id="tkb">연결</button><span id="tkm" class="mut" style="font-size:13px"></span></div></section>
+<div class="lh"><h2 id="cnt">기록</h2><input id="q" class="in" type="search" placeholder="검색" aria-label="검색"></div><div id="ls"></div>
+<details class="card" style="margin-top:22px"><summary>설정</summary>
+<div class="sec"><b style="font-size:13.5px">비밀번호 바꾸기</b><p class="mut" style="font-size:12.5px;margin:4px 0 0">예전 기록은 그대로 새 비밀번호로 열려.</p><input id="c0" class="in" type="password" autocomplete="off" placeholder="지금 비밀번호"><input id="c1" class="in" type="password" autocomplete="off" placeholder="새 비밀번호 (10자 이상)"><input id="c2" class="in" type="password" autocomplete="off" placeholder="새 비밀번호 한 번 더"><div class="act"><button type="button" class="pb" id="cpb">바꾸기</button><span id="cpm" class="mut" style="font-size:13px"></span></div></div>
+<div class="sec"><b style="font-size:13.5px">토큰</b><p class="mut" style="font-size:12.5px;margin:4px 0 0" id="tks"></p><div class="act"><button type="button" class="sb" id="tkr">토큰 바꾸기</button><button type="button" class="sb" id="tkd">이 브라우저에서 토큰 지우기</button></div></div>
+<div class="sec mut" style="font-size:12.5px">5분 동안 아무것도 안 하면 자동으로 잠겨. 쓰던 글은 잠기기 전에 암호화해서 이 브라우저에 임시 보관했다가 다시 열면 돌려놔.</div>
+</details></div></template>
+
+<script>
+'use strict';
+const OWN=location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]:'dongjoonamgung',REP='memo',API='https://api.github.com/repos/'+OWN+'/'+REP,IT=600000,IDLE=300000;
+const S=crypto.subtle,TE=new TextEncoder(),TD=new TextDecoder();
+const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const b64e=b=>{const u=new Uint8Array(b);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const b64d=s=>Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0));
+const p2=n=>String(n).padStart(2,'0'),today=()=>{const n=new Date();return n.getFullYear()+'-'+p2(n.getMonth()+1)+'-'+p2(n.getDate())};
+const RSA={name:'RSA-OAEP',hash:'SHA-256'};
+let K=null,ROOT=[],ST=null;
+
+async function gh(path,o={}){const h={Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json'};const t=o.tok!==undefined?o.tok:(ST&&ST.tok);if(t)h.Authorization='Bearer '+t;if(o.body)h['Content-Type']='application/json';
+ return fetch(API+path,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined,cache:'no-store'})}
+async function ls(dir,tok){const r=await gh('/contents/'+dir,{tok});if(!r.ok)throw new Error('list '+r.status);return r.json()}
+async function rawGet(p){const r=await gh('/contents/'+p,{raw:true});if(!r.ok)throw new Error('get '+r.status);return r.json()}
+async function dk(pw,s,n){const b=await S.importKey('raw',TE.encode(pw),'PBKDF2',false,['deriveBits']);const x=new Uint8Array(await S.deriveBits({name:'PBKDF2',salt:s,iterations:n,hash:'SHA-256'},b,512));
+ const w=await S.importKey('raw',x.slice(0,32),'AES-GCM',false,['encrypt','decrypt','wrapKey','unwrapKey']),t=await S.importKey('raw',x.slice(32),'AES-GCM',false,['encrypt','decrypt']);x.fill(0);return{w,t}}
+function show(id){for(const v of['boot','lock','setup','app'])$(v).classList.toggle('hide',v!=id)}
+
+async function boot(){
+ try{ROOT=await ls('');const f=ROOT.find(x=>x.name=='k.json');K=f?await rawGet('k.json'):null}
+ catch(e){try{const r=await fetch('k.json',{cache:'no-store'});K=r.ok?await r.json():null}catch(_){K=null}}
+ if(K&&K.p){show('lock');$('pw').focus()}else{show('setup');$('p1').focus()}}
+
+async function setupGo(){const a=$('p1').value,b=$('p2').value,t=$('t1').value.trim(),er=$('serr');er.textContent='';
+ if(a.length<10){er.textContent='비밀번호는 10자 이상으로 정해 줘';return}if(a!==b){er.textContent='두 비밀번호가 달라';return}if(!t){er.textContent='GitHub 토큰을 넣어 줘';return}
+ const bt=$('sbtn');bt.disabled=true;bt.textContent='만드는 중…';
+ try{let root;try{root=await ls('',t)}catch(e){throw new Error('토큰을 확인하지 못했어. 저장소 선택과 권한을 다시 봐 줘')}
+  const ex=root.find(x=>x.name=='k.json');if(ex){const cur=await rawGet('k.json');if(cur&&cur.p){location.reload();return}}
+  const kp=await S.generateKey({...RSA,modulusLength:3072,publicExponent:new Uint8Array([1,0,1])},true,['encrypt','decrypt','wrapKey','unwrapKey']);
+  const s=rnd(16),iv=rnd(12),ks=await dk(a,s,IT),w=await S.wrapKey('pkcs8',kp.privateKey,ks.w,{name:'AES-GCM',iv}),p=await S.exportKey('spki',kp.publicKey);
+  const nk={v:1,a:'RSA-OAEP-3072-SHA256+AES-256-GCM',p:b64e(p),s:b64e(s),n:IT,i:b64e(iv),w:b64e(w)};
+  const body={message:'update',content:b64e(TE.encode(JSON.stringify(nk)))};if(ex)body.sha=ex.sha;
+  const r=await gh('/contents/k.json',{method:'PUT',body,tok:t});if(!r.ok)throw new Error(r.status==403||r.status==404?'토큰에 쓰기 권한이 없어 (Contents: Read and write)':'저장 실패 ('+r.status+')');
+  await keepTok(t,ks.t,nk.s);$('p1').value=$('p2').value=$('t1').value='';K=nk;
+  $('lmsg').textContent='설정 끝. 방금 정한 비밀번호로 열어 줘';show('lock');$('pw').focus()}
+ catch(e){er.textContent=e.message||'문제가 생겼어';bt.disabled=false;bt.textContent='설정 완료'}}
+
+async function keepTok(t,key,salt){const iv=rnd(12),c=await S.encrypt({name:'AES-GCM',iv},key,TE.encode(t));localStorage.setItem('m.t',JSON.stringify({s:salt,i:b64e(iv),c:b64e(c)}))}
+async function loadTok(key){try{const o=JSON.parse(localStorage.getItem('m.t')||'null');if(!o||o.s!==K.s)return null;return TD.decode(await S.decrypt({name:'AES-GCM',iv:b64d(o.i)},key,b64d(o.c)))}catch(e){return null}}
+
+async function enc(id,obj,pub){let s=JSON.stringify(obj);const n=TE.encode(s).length,L=Math.ceil((n+1)/256)*256;s+=' '.repeat(L-n);
+ const k=await S.generateKey({name:'AES-GCM',length:256},true,['encrypt']),iv=rnd(12),c=await S.encrypt({name:'AES-GCM',iv,additionalData:TE.encode(id)},k,TE.encode(s)),ek=await S.wrapKey('raw',k,pub,{name:'RSA-OAEP'});
+ return{id,k:b64e(ek),i:b64e(iv),c:b64e(c)}}
+async function dec(e,priv){const k=await S.unwrapKey('raw',b64d(e.k),priv,{name:'RSA-OAEP'},{name:'AES-GCM'},false,['decrypt']);
+ return JSON.parse(TD.decode(await S.decrypt({name:'AES-GCM',iv:b64d(e.i),additionalData:TE.encode(e.id)},k,b64d(e.c))))}
+
+async function open_(){const el=$('pw'),pw=el.value;if(!pw)return;el.value='';$('lerr').textContent='';$('ob').disabled=true;
+ let ks=null,priv=null;try{ks=await dk(pw,b64d(K.s),K.n);priv=await S.unwrapKey('pkcs8',b64d(K.w),ks.w,{name:'AES-GCM',iv:b64d(K.i)},RSA,false,['decrypt','unwrapKey'])}catch(e){priv=null}
+ if(!priv){await sleep(260+Math.random()*300);openPad();return}
+ try{const pub=await S.importKey('spki',b64d(K.p),RSA,false,['encrypt','wrapKey']);ST={pub,priv,tk:ks.t,tok:null,list:[],ed:null,bad:false};
+  const z=rnd(16),y=new Uint8Array(await S.decrypt(RSA,priv,await S.encrypt(RSA,pub,z)));ST.bad=y.length!==16||y.some((v,i)=>v!==z[i]);
+  ST.tok=await loadTok(ks.t);await loadAll();await openMain()}
+ catch(e){console.warn(e);$('lerr').textContent='불러오다가 문제가 생겼어. 새로고침해 줘';$('ob').disabled=false}}
+
+async function loadAll(){ROOT=await ls('');ST.list=[];if(!ROOT.find(x=>x.name=='n'&&x.type=='dir'))return;
+ const fs=(await ls('n')).filter(x=>x.name.endsWith('.json'));
+ const docs=await Promise.all(fs.map(f=>rawGet('n/'+f.name).then(d=>({f:'n/'+f.name,d}))));
+ for(const {f,d} of docs)for(const e of (d.e||[])){try{ST.list.push({...(await dec(e,ST.priv)),id:e.id,f})}catch(_){}}}
+
+async function edit(f,fn){for(let a=0;a<5;a++){let sha=null,doc={v:1,e:[]};
+  const root=await ls('');if(root.find(x=>x.name=='n'&&x.type=='dir')){const m=(await ls('n')).find(x=>'n/'+x.name==f);if(m){sha=m.sha;doc=await rawGet(f)}}
+  fn(doc);const body={message:'update',content:b64e(TE.encode(JSON.stringify(doc)))};if(sha)body.sha=sha;
+  const r=await gh('/contents/'+f,{method:'PUT',body});if(r.ok)return;if(r.status==409||r.status==422){await sleep(400+a*700);continue}
+  throw new Error(r.status==401||r.status==403||r.status==404?'토큰이 만료됐거나 권한이 없어. 설정에서 토큰을 바꿔 줘':'저장 실패 ('+r.status+')')}
+ throw new Error('저장이 겹쳤어. 잠시 뒤 다시 해 줘')}
+
+const WD='일월화수목금토';
+function fmt(d){const [y,m,dd]=d.split('-').map(Number),w=new Date(y,m-1,dd).getDay();return y+'. '+m+'. '+dd+' ('+WD[w]+')'}
+function hdr(){const n=new Date();return (n.getMonth()+1)+'월 '+n.getDate()+'일 ('+WD[n.getDay()]+')'}
+
+async function openMain(){const a=$('app');a.replaceChildren($('tm').content.cloneNode(true));show('app');
+ $('hd').textContent=hdr();$('dt').value=today();$('lkb').onclick=()=>lockNow();
+ if(ST.bad){$('ban').textContent='보안 경고: 저장소의 공개키가 비밀번호로 연 키와 맞지 않아. 누군가 키 파일을 바꿨을 수 있어서 쓰기를 막아 뒀어.';$('ban').classList.remove('hide')}
+ $('sv').onclick=save;$('cc').onclick=cancelEd;$('q').oninput=draw;$('tkb').onclick=addTok;$('cpb').onclick=chPw;
+ $('tkr').onclick=()=>{$('tk').classList.remove('hide');$('tki').focus()};$('tkd').onclick=()=>{localStorage.removeItem('m.t');ST.tok=null;tokUI()};
+ for(const e of document.querySelectorAll('.rnm'))e.textContent=REP;
+ try{const o=JSON.parse(localStorage.getItem('m.d')||'null');if(o&&o.s===K.s){const d=await dec(o.e,ST.priv);$('tx').value=d.t||'';if(d.d)$('dt').value=d.d;$('cm').textContent='잠기기 전에 쓰던 글을 돌려놨어'}}catch(_){}
+ localStorage.removeItem('m.d');tokUI();draw();idle()}
+function tokUI(){const has=!!ST.tok;$('tk').classList.toggle('hide',has);$('sv').disabled=!has||ST.bad;$('tks').textContent=has?'이 브라우저에 토큰이 암호화돼서 저장돼 있어.':'이 브라우저에는 토큰이 없어. 읽기만 돼.'}
+function draw(){const q=$('q').value.trim().toLowerCase(),L=ST.list.filter(x=>!q||(x.t||'').toLowerCase().includes(q)||(x.d||'').includes(q)).sort((a,b)=>(b.d||'').localeCompare(a.d||'')||(b.c||'').localeCompare(a.c||''));
+ $('cnt').textContent='기록 '+ST.list.length;const box=$('ls');box.replaceChildren();
+ if(!L.length){const p=document.createElement('div');p.className='emp';p.textContent=q?'찾는 내용이 없어':'아직 기록이 없어';box.append(p);return}
+ for(const x of L){const it=document.createElement('article');it.className='it';const h=document.createElement('div');h.className='ih';const b=document.createElement('b');b.textContent=fmt(x.d||today());h.append(b);
+  if(x.s=='m'){const t=document.createElement('span');t.className='tag';t.textContent='받아 적음';h.append(t)}
+  if(x.u){const t=document.createElement('span');t.textContent='· 수정됨';h.append(t)}
+  const sp=document.createElement('span');sp.className='sp';h.append(sp);
+  if(ST.tok&&!ST.bad){const e1=document.createElement('button');e1.className='lnk';e1.type='button';e1.textContent='수정';e1.onclick=()=>startEd(x);const e2=document.createElement('button');e2.className='lnk';e2.type='button';e2.textContent='삭제';e2.onclick=()=>del(x);h.append(e1,e2)}
+  const bd=document.createElement('div');bd.className='ib';bd.textContent=x.t||'';it.append(h,bd);box.append(it)}}
+function startEd(x){ST.ed=x;$('dt').value=x.d||today();$('tx').value=x.t||'';$('ch').textContent='기록 수정';$('cc').classList.remove('hide');$('cm').textContent='';$('cmp').scrollIntoView({behavior:'smooth'});$('tx').focus()}
+function cancelEd(){ST.ed=null;$('tx').value='';$('dt').value=today();$('ch').textContent='새 기록';$('cc').classList.add('hide')}
+async function save(){const t=$('tx').value,d=$('dt').value||today();if(!t.trim()||!ST.tok)return;const bt=$('sv');bt.disabled=true;$('cm').textContent='저장 중…';
+ try{if(ST.ed){const x=ST.ed,o={d,t,c:x.c,u:new Date().toISOString(),s:x.s||'w'},e=await enc(x.id,o,ST.pub);await edit(x.f,doc=>{doc.e=(doc.e||[]).map(y=>y.id===x.id?e:y)});Object.assign(x,o)}
+  else{const n=new Date(),id=n.getTime().toString(36)+b64e(rnd(6)).replace(/[^a-zA-Z0-9]/g,''),f='n/'+n.getFullYear()+'-'+p2(n.getMonth()+1)+'.json',o={d,t,c:n.toISOString(),s:'w'},e=await enc(id,o,ST.pub);
+   await edit(f,doc=>{(doc.e=doc.e||[]).push(e)});ST.list.push({...o,id,f})}
+  cancelEd();draw();$('cm').textContent='저장했어'}catch(e){$('cm').textContent=e.message}finally{bt.disabled=false}}
+async function del(x){if(!confirm(fmt(x.d)+' 기록을 지울까? 되돌릴 수 없어.'))return;try{await edit(x.f,doc=>{doc.e=(doc.e||[]).filter(y=>y.id!==x.id)});ST.list=ST.list.filter(y=>y!==x);if(ST.ed===x)cancelEd();draw()}catch(e){alert(e.message)}}
+async function addTok(){const t=$('tki').value.trim(),m=$('tkm');if(!t)return;m.textContent='확인 중…';
+ try{const r=await gh('/contents/',{tok:t});if(!r.ok)throw 0;await keepTok(t,ST.tk,K.s);ST.tok=t;$('tki').value='';m.textContent='';tokUI();draw();$('cm').textContent='토큰 연결됨'}catch(e){m.textContent='이 토큰으로는 저장소를 못 읽어. 저장소 선택을 다시 봐 줘'}}
+async function chPw(){const a=$('c0').value,b=$('c1').value,c=$('c2').value,m=$('cpm');m.textContent='';
+ if(!ST.tok){m.textContent='토큰이 있어야 바꿀 수 있어';return}if(b.length<10){m.textContent='새 비밀번호는 10자 이상';return}if(b!==c){m.textContent='새 비밀번호 두 개가 달라';return}
+ $('cpb').disabled=true;m.textContent='바꾸는 중…';
+ try{const o=await dk(a,b64d(K.s),K.n);let raw;try{raw=new Uint8Array(await S.decrypt({name:'AES-GCM',iv:b64d(K.i)},o.w,b64d(K.w)))}catch(_){throw new Error('지금 비밀번호가 틀려')}
+  const s=rnd(16),iv=rnd(12),nkk=await dk(b,s,IT),w=await S.encrypt({name:'AES-GCM',iv},nkk.w,raw);raw.fill(0);
+  const nk={...K,s:b64e(s),n:IT,i:b64e(iv),w:b64e(w)},f=(await ls('')).find(x=>x.name=='k.json');
+  const r=await gh('/contents/k.json',{method:'PUT',body:{message:'update',content:b64e(TE.encode(JSON.stringify(nk))),sha:f.sha}});if(!r.ok)throw new Error('저장 실패 ('+r.status+')');
+  K=nk;ST.tk=nkk.t;await keepTok(ST.tok,nkk.t,K.s);$('c0').value=$('c1').value=$('c2').value='';m.textContent='바꿨어. 다음부터 새 비밀번호로 열어'}
+ catch(e){m.textContent=e.message||'문제가 생겼어'}finally{$('cpb').disabled=false}}
+
+let last=Date.now();
+function idle(){const bump=()=>{last=Date.now()};for(const ev of['pointerdown','keydown','scroll','touchstart','mousemove','input'])addEventListener(ev,bump,{passive:true});
+ setInterval(()=>{if(Date.now()-last>IDLE)lockNow()},10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>IDLE)lockNow()})}
+let locking=false;
+async function lockNow(){if(locking)return;locking=true;try{const t=$('tx')&&$('tx').value;if(ST&&t&&t.trim()&&!ST.ed){const e=await enc('d',{d:$('dt').value,t},ST.pub);localStorage.setItem('m.d',JSON.stringify({s:K.s,e}))}}catch(_){}
+ ST=null;$('app').replaceChildren();location.reload()}
+
+function openPad(){const n=new Date(),dw=WD[n.getDay()],dn=[3,5,2,4,6,1,2],mx=6;
+ const todo=[['세탁소에 맡긴 셔츠 찾기',1],['관리비 자동이체 확인',0],['우유, 계란, 두부 사기',0],['도서관 책 반납 (금요일까지)',0],['운동화 끈 바꾸기',1],['치과 정기검진 예약',0]];
+ const bars=`<svg viewBox="0 0 250 120" width="100%" role="img" aria-label="이번 주">`+[0,1,2].map(i=>`<line x1="0" x2="250" y1="${18+i*32}" y2="${18+i*32}" stroke="#efebe9"/>`).join('')+dn.map((v,i)=>`<rect x="${12+i*34}" y="${96-v/mx*78}" width="22" height="${v/mx*78}" rx="5" fill="#600000" opacity="${.3+.7*v/mx}"/><text x="${23+i*34}" y="113" font-size="9.5" text-anchor="middle" fill="#a49d9b">${'월화수목금토일'[i]}</text>`).join('')+`</svg>`;
+ $('app').innerHTML=`<header><div class="hw"><div class="brand"><i><b></b><b></b><b></b></i>Memo</div><div class="sp"></div><div class="meta">${n.getMonth()+1}월 ${n.getDate()}일 (${dw})<span class="mk"></span></div><button type="button" class="sb" id="lo">로그아웃</button></div></header>
+<div class="wrap"><div class="pg"><section class="card td"><h2>오늘 할 일</h2><div id="tl"></div><div class="row" style="margin-top:10px"><input id="ta" class="in" placeholder="할 일 추가" style="flex:1;padding:8px 10px;font-size:13.5px"><button type="button" class="sb" id="tb">추가</button></div></section>
+<section class="card"><h2>이번 주 완료</h2>${bars}</section></div>
+<div class="pg"><section class="card nt"><h2>장보기</h2><ul><li>키친타월</li><li>세제 리필</li><li>사과 한 봉지</li><li>커피 원두 (디카페인)</li></ul><small>2일 전 수정</small></section>
+<section class="card nt"><h2>읽을 책</h2><ul><li>아주 작은 습관의 힘</li><li>도둑맞은 집중력</li><li>프로젝트 헤일메리</li></ul><small>지난주 수정</small></section>
+<section class="card nt"><h2>메모</h2><p>공유기 비밀번호 바꾼 거 거실 메모판에 붙여 두기. 다음 달 자동차 보험 갱신 비교해 보기.</p><small>3주 전 수정</small></section></div></div>`;
+ const tl=$('tl'),add=(t,d)=>{const l=document.createElement('label'),c=document.createElement('input'),s=document.createElement('span');c.type='checkbox';c.checked=!!d;s.textContent=t;s.className=d?'dn':'';c.onchange=()=>{s.className=c.checked?'dn':''};l.append(c,s);tl.append(l)};
+ todo.forEach(x=>add(x[0],x[1]));$('tb').onclick=()=>{const v=$('ta').value.trim();if(v){add(v,0);$('ta').value=''}};$('ta').onkeydown=e=>{if(e.key=='Enter')$('tb').click()};$('lo').onclick=()=>location.reload();show('app')}
+
+$('ob').onclick=open_;$('pw').addEventListener('keydown',e=>{if(e.key=='Enter')open_()});$('sbtn').onclick=setupGo;$('rn').textContent=REP;
+boot();
+</script></body></html>
