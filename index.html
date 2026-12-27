@@ -290,6 +290,18 @@ function msCard(M){const c=pjEl('section','card');c.append(pjEl('h2','','원고'
    finally{b.disabled=false}};
   l.append(b,links)}
  c.append(l,msg);return c}
+function wtCard(W){const c=pjEl('section','card');c.append(pjEl('h2','','웹툰 콘티'));const l=pjEl('div','msl');const msg=pjEl('p','msm');
+ const b=pjEl('button','msr');b.type='button';b.append(pjEl('b','',W.label||'웹툰 1화 콘티'),pjEl('span','sp'),pjEl('small','','PDF 열기'));
+ const links=pjEl('div','msa hide');let url=null;
+ b.onclick=async()=>{if(url){window.open(url,'_blank');return}b.disabled=true;msg.textContent='웹툰 콘티 여는 중…';
+  try{const blob=await msPdf(W.pdf);url=URL.createObjectURL(blob);
+   const o=pjEl('a','','PDF 열기');o.href=url;o.target='_blank';o.rel='noopener';
+   const d=pjEl('a','','PDF 저장');d.href=url;d.download='웹툰_1화_콘티.pdf';
+   links.append(o,d);links.classList.remove('hide');b.querySelector('small').textContent='열림';msg.textContent='웹툰 콘티 준비됐어. 자동으로 안 열리면 아래 PDF 열기를 눌러 줘.';
+   window.open(url,'_blank')}
+  catch(e){msg.textContent=e&&e.name==='OperationError'?'웹툰 콘티를 열지 못했어':((e&&e.message)||'웹툰 콘티를 열지 못했어')}
+  finally{b.disabled=false}};
+ l.append(b,links);c.append(l,msg);return c}
 function pjDraw(D){const a=$('app');a.replaceChildren();a.className='pj';
  const hd=pjEl('header'),hw=pjEl('div','hw'),br=pjEl('div','brand');br.innerHTML='<i><b></b><b></b><b></b></i>Memo';
  hw.append(br,pjEl('div','sp'),pjEl('div','meta','프로젝트'));const lk=pjEl('button','sb','잠그기');lk.type='button';lk.onclick=()=>location.reload();hw.append(lk);hd.append(hw);
@@ -303,6 +315,7 @@ function pjDraw(D){const a=$('app');a.replaceChildren();a.className='pj';
   if(!lg.length)c.append(pjEl('div','emp','아직 기록이 없어'));else{const ul=pjEl('ul','plog');for(const g of lg){const li=pjEl('li');li.append(pjEl('b','',g.d||''),pjEl('span','',g.t||''));ul.append(li)}c.append(ul)}
   body.append(c);
   if((p.id==='novel'||p.title==='웹소설')&&Array.isArray(D.ms)&&D.ms.length)body.insertBefore(msCard(D.ms),c);
+  if((p.id==='novel'||p.title==='웹소설')&&D.wt&&D.wt.pdf)body.insertBefore(wtCard(D.wt),c);
   window.scrollTo(0,0)};
  P.forEach((p,i)=>{const b=pjEl('button','ptab',p.title||('프로젝트 '+(i+1)));b.type='button';b.setAttribute('role','tab');b.onclick=()=>sel(i);btns.push(b);tabs.append(b)});
  if(!P.length)body.append(pjEl('div','emp','아직 프로젝트가 없어'));
