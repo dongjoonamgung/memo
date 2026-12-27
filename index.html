@@ -76,6 +76,12 @@ details .sec .in{margin-top:8px}details .sec .pb{width:auto;padding:8px 18px}
 .msa{display:flex;gap:8px;flex-wrap:wrap;margin:-2px 0 2px 4px}
 .msa a{font-size:13.5px;padding:6px 12px;border:1px solid var(--ln);border-radius:9px;text-decoration:none;background:#fff}
 .msm{font-size:13px;color:var(--sub);min-height:1em;margin:8px 0 0}
+.fh{display:flex;align-items:flex-start;gap:10px}
+.fh h2{margin:0;flex:1}
+.ftog{flex:0 0 auto;border:1px solid var(--ln);background:#fff;color:var(--sub);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
+.ftog:hover{border-color:#d6cfcc;color:var(--ink)}
+.fprev{margin:8px 0 0;color:var(--sub);font-size:13.5px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fdt{display:block;color:var(--dim);font-size:12px;margin:-2px 0 8px}
 </style></head><body>
 <div id="boot" class="cen"><p class="mut">불러오는 중…</p></div>
 
@@ -302,6 +308,37 @@ function wtCard(W){const c=pjEl('section','card');c.append(pjEl('h2','','웹툰 
   catch(e){msg.textContent=e&&e.name==='OperationError'?'웹툰 콘티를 열지 못했어':((e&&e.message)||'웹툰 콘티를 열지 못했어')}
   finally{b.disabled=false}};
  l.append(b,links);c.append(l,msg);return c}
+function csCard(C){const c=pjEl('section','card');c.append(pjEl('h2','',C.label||'1화 캐릭터 시트'));
+ if(C.d)c.append(pjEl('small','fdt',C.d));
+ const l=pjEl('div','msl');const msg=pjEl('p','msm');
+ const b=pjEl('button','msr');b.type='button';b.append(pjEl('b','',C.title||C.label||'1화 캐릭터 시트'),pjEl('span','sp'),pjEl('small','','PDF 열기'));
+ const links=pjEl('div','msa hide');let url=null;
+ b.onclick=async()=>{if(url){window.open(url,'_blank');return}b.disabled=true;msg.textContent='캐릭터 시트 여는 중…';
+  try{const blob=await msPdf(C.pdf);url=URL.createObjectURL(blob);
+   const o=pjEl('a','','PDF 열기');o.href=url;o.target='_blank';o.rel='noopener';
+   const d=pjEl('a','','PDF 저장');d.href=url;d.download='1화_캐릭터_시트.pdf';
+   links.append(o,d);links.classList.remove('hide');b.querySelector('small').textContent='열림';msg.textContent='캐릭터 시트 준비됐어. 자동으로 안 열리면 아래 PDF 열기를 눌러 줘.';
+   window.open(url,'_blank')}
+  catch(e){msg.textContent=e&&e.name==='OperationError'?'캐릭터 시트를 열지 못했어':((e&&e.message)||'캐릭터 시트를 열지 못했어')}
+  finally{b.disabled=false}};
+ l.append(b,links);c.append(l,msg);return c}
+function pjPreview(src){const L=String(src||'').replace(/\r\n/g,'\n').split('\n');
+ for(const raw of L){let t=raw.trim();if(!t||/^(-{3,}|\*{3,})$/.test(t))continue;
+  t=t.replace(/^#{1,6}\s+/,'').replace(/^[-*+]\s+/,'').replace(/^\d+[.)]\s+/,'').replace(/^\[[ xX]\]\s+/,'').replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'$1').replace(/\*\*/g,'').replace(/`/g,'');
+  if(t)return t}
+ return ''}
+function pjLong(src){const s=String(src||'');return s.length>220||s.split('\n').filter(x=>x.trim()).length>4}
+function pjSection(s){const c=pjEl('section','card');const bodyText=s.body||'';
+ if(!pjLong(bodyText)){c.append(pjEl('h2','',s.title||''));const m=pjEl('div','md');m.innerHTML=pjMd(bodyText);c.append(m);return c}
+ c.classList.add('fold');
+ const hd=pjEl('div','fh');hd.append(pjEl('h2','',s.title||''));
+ const tg=pjEl('button','ftog','펼치기');tg.type='button';tg.setAttribute('aria-expanded','false');hd.append(tg);
+ const prev=pjEl('p','fprev',pjPreview(bodyText));
+ const m=pjEl('div','md hide');m.innerHTML=pjMd(bodyText);
+ tg.onclick=()=>{const open=tg.getAttribute('aria-expanded')==='true';
+  tg.setAttribute('aria-expanded',open?'false':'true');tg.textContent=open?'펼치기':'접기';
+  m.classList.toggle('hide',open);prev.classList.toggle('hide',!open)};
+ c.append(hd,prev,m);return c}
 function pjDraw(D){const a=$('app');a.replaceChildren();a.className='pj';
  const hd=pjEl('header'),hw=pjEl('div','hw'),br=pjEl('div','brand');br.innerHTML='<i><b></b><b></b><b></b></i>Memo';
  hw.append(br,pjEl('div','sp'),pjEl('div','meta','프로젝트'));const lk=pjEl('button','sb','잠그기');lk.type='button';lk.onclick=()=>location.reload();hw.append(lk);hd.append(hw);
@@ -309,13 +346,21 @@ function pjDraw(D){const a=$('app');a.replaceChildren();a.className='pj';
  const P=D.projects,btns=[];
  const sel=i=>{btns.forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-selected',i===j?'true':'false')});body.replaceChildren();const p=P[i]||{};
   body.append(pjEl('h3','pt',p.title||''));
-  for(const s of p.sections||[]){const c=pjEl('section','card');c.append(pjEl('h2','',s.title||''));const m=pjEl('div','md');m.innerHTML=pjMd(s.body||'');c.append(m);body.append(c)}
+  for(const s of p.sections||[])body.append(pjSection(s));
   const lg=(p.log||[]).slice().sort((x,y)=>String(y.d||'').localeCompare(String(x.d||'')));
   const c=pjEl('section','card');c.append(pjEl('h2','','업데이트 기록'));
   if(!lg.length)c.append(pjEl('div','emp','아직 기록이 없어'));else{const ul=pjEl('ul','plog');for(const g of lg){const li=pjEl('li');li.append(pjEl('b','',g.d||''),pjEl('span','',g.t||''));ul.append(li)}c.append(ul)}
   body.append(c);
-  if((p.id==='novel'||p.title==='웹소설')&&Array.isArray(D.ms)&&D.ms.length)body.insertBefore(msCard(D.ms),c);
-  if((p.id==='novel'||p.title==='웹소설')&&D.wt&&D.wt.pdf)body.insertBefore(wtCard(D.wt),c);
+  if(p.id==='novel'||p.title==='웹소설'){
+   const files=[];
+   if(Array.isArray(D.ms)&&D.ms.length)files.push({d:(D.ms[0]&&D.ms[0].d)||'2026-12-27',ord:1,el:msCard(D.ms)});
+   if(D.wt&&D.wt.pdf)files.push({d:D.wt.d||'2026-12-27',ord:D.wt.ord||2,el:wtCard(D.wt)});
+   if(D.cs&&D.cs.pdf)files.push({d:D.cs.d||'2026-12-27',ord:D.cs.ord||3,el:csCard(D.cs)});
+   files.sort((x,y)=>String(y.d||'').localeCompare(String(x.d||''))||((y.ord||0)-(x.ord||0)));
+   const title=body.querySelector('h3.pt');
+   let ref=title?title.nextSibling:body.firstChild;
+   for(const f of files)body.insertBefore(f.el, ref);
+  }
   window.scrollTo(0,0)};
  P.forEach((p,i)=>{const b=pjEl('button','ptab',p.title||('프로젝트 '+(i+1)));b.type='button';b.setAttribute('role','tab');b.onclick=()=>sel(i);btns.push(b);tabs.append(b)});
  if(!P.length)body.append(pjEl('div','emp','아직 프로젝트가 없어'));
