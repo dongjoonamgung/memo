@@ -69,6 +69,13 @@ details .sec .in{margin-top:8px}details .sec .pb{width:auto;padding:8px 18px}
 .plog{list-style:none;margin:0;padding:0}.plog li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid #f3f0ee;font-size:13.5px}.plog li:last-child{border-bottom:0}
 .plog b{flex:0 0 auto;color:var(--sub);font-weight:600;font-variant-numeric:tabular-nums}
 .pinfo{font-size:12.5px;color:var(--dim);margin:18px 0 0;text-align:center}
+.msl{display:flex;flex-direction:column;gap:8px}
+.msr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--ln);background:#fff;border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px}
+.msr:hover{border-color:#d6cfcc}.msr:disabled{opacity:.6;cursor:default}
+.msr b{font-weight:600}.msr .sp{flex:1}.msr small{color:var(--dim);font-size:12.5px;white-space:nowrap}
+.msa{display:flex;gap:8px;flex-wrap:wrap;margin:-2px 0 2px 4px}
+.msa a{font-size:13.5px;padding:6px 12px;border:1px solid var(--ln);border-radius:9px;text-decoration:none;background:#fff}
+.msm{font-size:13px;color:var(--sub);min-height:1em;margin:8px 0 0}
 </style></head><body>
 <div id="boot" class="cen"><p class="mut">불러오는 중…</p></div>
 
@@ -241,7 +248,7 @@ function pjAsk(){const l=$('lock');l.querySelector('.lk').innerHTML='<div class=
 async function pjOpen(){const el=$('ppw'),pw=el.value;if(!pw)return;el.value='';$('perr').textContent='';$('pob').disabled=true;
  let data=null;try{const b=await pjBlob();if(b&&b.v===1&&b.s&&b.i&&b.c){const k=await pjKey(pw,b64d(b.s),b.n||PN);data=JSON.parse(TD.decode(await S.decrypt({name:'AES-GCM',iv:b64d(b.i),additionalData:PAAD},k,b64d(b.c))))}}catch(_){data=null}
  if(!data||!Array.isArray(data.projects)){await sleep(260+Math.random()*300);openPad();return}
- pjDraw(data)}
+ PJPW=pw;pjDraw(data)}
 const pjEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function pjInl(s){let t=pjEsc(s);const codes=[];
  t=t.replace(/\x60([^\x60]+)\x60/g,(m,c)=>{codes.push(c);return '\u0000'+(codes.length-1)+'\u0000'});
@@ -262,6 +269,27 @@ function pjMd(src){const L=String(src||'').replace(/\r\n/g,'\n').split('\n'),out
  fp();fl();return out.join('')}
 function pjEl(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 let PJT=0;
+let PJPW=null;
+const MSAAD=TE.encode('memo-ms-v1');
+async function msFetch(pth){try{const r=await fetch(pth,{cache:'no-store'});if(r.ok)return r.json()}catch(_){}
+ const r=await gh('/contents/'+pth,{raw:true,tok:null});if(r.ok)return r.json();throw new Error('원고 파일을 불러오지 못했어')}
+async function msPdf(pth){if(!PJPW)throw new Error('다시 열어 줘');const b=await msFetch(pth);
+ const k=await pjKey(PJPW,b64d(b.s),b.n||PN);const pt=await S.decrypt({name:'AES-GCM',iv:b64d(b.i),additionalData:MSAAD},k,b64d(b.c));
+ return new Blob([pt],{type:'application/pdf'})}
+function msCard(M){const c=pjEl('section','card');c.append(pjEl('h2','','원고'));const l=pjEl('div','msl');const msg=pjEl('p','msm');
+ for(const m of M){const b=pjEl('button','msr');b.type='button';b.append(pjEl('b','',m.label||('원고 '+m.n)),pjEl('span','sp'),pjEl('small','','PDF 열기'));
+  const links=pjEl('div','msa hide');let url=null;
+  b.onclick=async()=>{if(url){window.open(url,'_blank');return}b.disabled=true;msg.textContent=(m.label||'')+' 여는 중…';
+   try{const blob=await msPdf(m.pdf);url=URL.createObjectURL(blob);
+    const fn='원고_'+(m.label||m.n)+'.pdf';
+    const o=pjEl('a','','PDF 열기');o.href=url;o.target='_blank';o.rel='noopener';
+    const d=pjEl('a','','PDF 저장');d.href=url;d.download=fn;
+    links.append(o,d);links.classList.remove('hide');b.querySelector('small').textContent='열림';msg.textContent=(m.label||'')+' 준비됐어. 자동으로 안 열리면 아래 PDF 열기를 눌러 줘.';
+    window.open(url,'_blank')}
+   catch(e){msg.textContent=e&&e.name==='OperationError'?'원고를 열지 못했어':((e&&e.message)||'원고를 열지 못했어')}
+   finally{b.disabled=false}};
+  l.append(b,links)}
+ c.append(l,msg);return c}
 function pjDraw(D){const a=$('app');a.replaceChildren();a.className='pj';
  const hd=pjEl('header'),hw=pjEl('div','hw'),br=pjEl('div','brand');br.innerHTML='<i><b></b><b></b><b></b></i>Memo';
  hw.append(br,pjEl('div','sp'),pjEl('div','meta','프로젝트'));const lk=pjEl('button','sb','잠그기');lk.type='button';lk.onclick=()=>location.reload();hw.append(lk);hd.append(hw);
@@ -273,7 +301,9 @@ function pjDraw(D){const a=$('app');a.replaceChildren();a.className='pj';
   const lg=(p.log||[]).slice().sort((x,y)=>String(y.d||'').localeCompare(String(x.d||'')));
   const c=pjEl('section','card');c.append(pjEl('h2','','업데이트 기록'));
   if(!lg.length)c.append(pjEl('div','emp','아직 기록이 없어'));else{const ul=pjEl('ul','plog');for(const g of lg){const li=pjEl('li');li.append(pjEl('b','',g.d||''),pjEl('span','',g.t||''));ul.append(li)}c.append(ul)}
-  body.append(c);window.scrollTo(0,0)};
+  body.append(c);
+  if((p.id==='novel'||p.title==='웹소설')&&Array.isArray(D.ms)&&D.ms.length)body.insertBefore(msCard(D.ms),c);
+  window.scrollTo(0,0)};
  P.forEach((p,i)=>{const b=pjEl('button','ptab',p.title||('프로젝트 '+(i+1)));b.type='button';b.setAttribute('role','tab');b.onclick=()=>sel(i);btns.push(b);tabs.append(b)});
  if(!P.length)body.append(pjEl('div','emp','아직 프로젝트가 없어'));
  w.append(pjEl('p','pinfo','5분 동안 아무것도 안 하면 자동으로 잠겨.'));
