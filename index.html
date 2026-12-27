@@ -336,6 +336,20 @@ function wt2Card(W){const c=pjEl('section','card');c.append(pjEl('h2','',W.label
   catch(e){msg.textContent=e&&e.name==='OperationError'?'웹툰 콘티 2안을 열지 못했어':((e&&e.message)||'웹툰 콘티 2안을 열지 못했어')}
   finally{b.disabled=false}};
  l.append(b,links);c.append(l,msg);return c}
+function wt3Card(W){const c=pjEl('section','card');c.append(pjEl('h2','',W.label||'웹툰 콘티 확장판 (원작 1–3화, 213컷)'));
+ if(W.d)c.append(pjEl('small','fdt',W.d));
+ const l=pjEl('div','msl');const msg=pjEl('p','msm');
+ const b=pjEl('button','msr');b.type='button';b.append(pjEl('b','',W.label||'웹툰 콘티 확장판 (원작 1–3화, 213컷)'),pjEl('span','sp'),pjEl('small','','PDF 열기'));
+ const links=pjEl('div','msa hide');let url=null;
+ b.onclick=async()=>{if(url){window.open(url,'_blank');return}b.disabled=true;msg.textContent='웹툰 콘티 확장판 여는 중…';
+  try{const blob=await msPdf(W.pdf);url=URL.createObjectURL(blob);
+   const o=pjEl('a','','PDF 열기');o.href=url;o.target='_blank';o.rel='noopener';
+   const d=pjEl('a','','PDF 저장');d.href=url;d.download='웹툰_콘티_확장판.pdf';
+   links.append(o,d);links.classList.remove('hide');b.querySelector('small').textContent='열림';msg.textContent='웹툰 콘티 확장판 준비됐어. 자동으로 안 열리면 아래 PDF 열기를 눌러 줘.';
+   window.open(url,'_blank')}
+  catch(e){msg.textContent=e&&e.name==='OperationError'?'웹툰 콘티 확장판을 열지 못했어':((e&&e.message)||'웹툰 콘티 확장판을 열지 못했어')}
+  finally{b.disabled=false}};
+ l.append(b,links);c.append(l,msg);return c}
 function pjPreview(src){const L=String(src||'').replace(/\r\n/g,'\n').split('\n');
  for(const raw of L){let t=raw.trim();if(!t||/^(-{3,}|\*{3,})$/.test(t))continue;
   t=t.replace(/^#{1,6}\s+/,'').replace(/^[-*+]\s+/,'').replace(/^\d+[.)]\s+/,'').replace(/^\[[ xX]\]\s+/,'').replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'$1').replace(/\*\*/g,'').replace(/`/g,'');
@@ -371,6 +385,7 @@ function pjDraw(D){const a=$('app');a.replaceChildren();a.className='pj';
    if(D.wt&&D.wt.pdf)files.push({d:D.wt.d||'2026-12-27',ord:D.wt.ord||2,el:wtCard(D.wt)});
    if(D.cs&&D.cs.pdf)files.push({d:D.cs.d||'2026-12-27',ord:D.cs.ord||3,el:csCard(D.cs)});
    if(D.wt2&&D.wt2.pdf)files.push({d:D.wt2.d||'2026-12-28',ord:D.wt2.ord||4,el:wt2Card(D.wt2)});
+   if(D.wt3&&D.wt3.pdf)files.push({d:D.wt3.d||'2026-12-28',ord:D.wt3.ord||5,el:wt3Card(D.wt3)});
    files.sort((x,y)=>String(y.d||'').localeCompare(String(x.d||''))||((y.ord||0)-(x.ord||0)));
    const title=body.querySelector('h3.pt');
    let ref=title?title.nextSibling:body.firstChild;
