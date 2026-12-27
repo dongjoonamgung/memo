@@ -54,10 +54,25 @@ details .sec .in{margin-top:8px}details .sec .pb{width:auto;padding:8px 18px}
 .td label input{width:17px;height:17px;accent-color:var(--wine)}.td .dn{color:var(--dim);text-decoration:line-through}
 .nt{font-size:13.5px;color:var(--ink)}.nt ul{margin:0;padding-left:18px}.nt p{margin:0}
 .nt small{display:block;color:var(--dim);font-size:12px;margin-top:10px}
+.plnk{display:block;margin:16px auto -8px;border:0;background:none;color:#cfc8c5;font-size:12px;cursor:pointer;padding:4px 10px;border-radius:6px}.plnk:hover{color:var(--sub)}
+.ptabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.ptabs::-webkit-scrollbar{display:none}
+.ptab{flex:0 0 auto;border:1px solid var(--ln);background:var(--card);color:var(--sub);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer}
+.ptab.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.pj h3.pt{font-size:18px;margin:0 0 12px;letter-spacing:-.2px}
+.pj .card h2{font-size:15px;margin:0 0 8px;color:var(--wine)}
+.md{font-size:15px;line-height:1.75}.md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}
+.md h3{font-size:16px;margin:14px 0 6px}.md h4{font-size:15px;margin:12px 0 4px}.md h5{font-size:14.5px;margin:10px 0 4px}
+.md p{margin:6px 0}.md ul,.md ol{margin:6px 0;padding-left:20px}.md li{margin:3px 0}.md li.ck{list-style:none;margin-left:-18px}
+.md li.ck input{width:16px;height:16px;accent-color:var(--wine);vertical-align:-3px;margin-right:6px}
+.md a{word-break:break-all}.md hr{border:0;border-top:1px solid var(--ln);margin:12px 0}
+.md code{font-size:13.5px;background:#f4f1ef;border-radius:5px;padding:1px 5px}
+.plog{list-style:none;margin:0;padding:0}.plog li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid #f3f0ee;font-size:13.5px}.plog li:last-child{border-bottom:0}
+.plog b{flex:0 0 auto;color:var(--sub);font-weight:600;font-variant-numeric:tabular-nums}
+.pinfo{font-size:12.5px;color:var(--dim);margin:18px 0 0;text-align:center}
 </style></head><body>
 <div id="boot" class="cen"><p class="mut">불러오는 중…</p></div>
 
-<div id="lock" class="cen hide"><div class="lk"><div class="brand" style="justify-content:center;margin-bottom:6px"><i><b></b><b></b><b></b></i>Memo</div><p id="lmsg" class="mut" style="font-size:13px;margin:6px 0 0">비밀번호를 입력해 줘</p><input id="pw" class="in" type="password" autocomplete="off" aria-label="비밀번호"><button id="ob" class="pb" type="button">열기</button><p id="lerr" class="neg"></p></div></div>
+<div id="lock" class="cen hide"><div class="lk"><div class="brand" style="justify-content:center;margin-bottom:6px"><i><b></b><b></b><b></b></i>Memo</div><p id="lmsg" class="mut" style="font-size:13px;margin:6px 0 0">비밀번호를 입력해 줘</p><input id="pw" class="in" type="password" autocomplete="off" aria-label="비밀번호"><button id="ob" class="pb" type="button">열기</button><p id="lerr" class="neg"></p><button type="button" class="plnk" id="pjb">프로젝트</button></div></div>
 
 <div id="setup" class="cen hide"><div class="lk wide"><div class="brand" style="margin-bottom:4px"><i><b></b><b></b><b></b></i>Memo · 처음 설정</div>
 <p class="mut" style="font-size:13px;margin:4px 0 0">비밀번호를 정하면 이 페이지의 모든 기록이 그 비밀번호로만 열려. 비밀번호는 어디에도 저장되지 않아.</p>
@@ -214,6 +229,59 @@ function openPad(){const n=new Date(),dw=WD[n.getDay()],dn=[3,5,2,4,6,1,2],mx=6;
 <section class="card nt"><h2>메모</h2><p>공유기 비밀번호 바꾼 거 거실 메모판에 붙여 두기. 다음 달 자동차 보험 갱신 비교해 보기.</p><small>3주 전 수정</small></section></div></div>`;
  const tl=$('tl'),add=(t,d)=>{const l=document.createElement('label'),c=document.createElement('input'),s=document.createElement('span');c.type='checkbox';c.checked=!!d;s.textContent=t;s.className=d?'dn':'';c.onchange=()=>{s.className=c.checked?'dn':''};l.append(c,s);tl.append(l)};
  todo.forEach(x=>add(x[0],x[1]));$('tb').onclick=()=>{const v=$('ta').value.trim();if(v){add(v,0);$('ta').value=''}};$('ta').onkeydown=e=>{if(e.key=='Enter')$('tb').click()};$('lo').onclick=()=>location.reload();show('app')}
+
+/* project area: symmetric, separate password */
+const PN=310000,PAAD=TE.encode('memo-proj-v1');
+async function pjBlob(){try{const r=await gh('/contents/p.json',{raw:true,tok:null});if(r.ok)return r.json()}catch(_){}
+ try{const r=await fetch('p.json',{cache:'no-store'});if(r.ok)return r.json()}catch(_){}return null}
+async function pjKey(pw,s,n){const b=await S.importKey('raw',TE.encode(pw),'PBKDF2',false,['deriveKey']);
+ return S.deriveKey({name:'PBKDF2',salt:s,iterations:n,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['decrypt'])}
+function pjAsk(){const l=$('lock');l.querySelector('.lk').innerHTML='<div class="brand" style="justify-content:center;margin-bottom:6px"><i><b></b><b></b><b></b></i>Memo</div><p class="mut" style="font-size:13px;margin:6px 0 0">비밀번호를 입력해 줘</p><input id="ppw" class="in" type="password" autocomplete="off" aria-label="비밀번호"><button id="pob" class="pb" type="button">열기</button><p id="perr" class="neg"></p><button type="button" class="plnk" id="pbk">돌아가기</button>';
+ show('lock');$('pob').onclick=pjOpen;$('ppw').addEventListener('keydown',e=>{if(e.key=='Enter')pjOpen()});$('pbk').onclick=()=>location.reload();$('ppw').focus()}
+async function pjOpen(){const el=$('ppw'),pw=el.value;if(!pw)return;el.value='';$('perr').textContent='';$('pob').disabled=true;
+ let data=null;try{const b=await pjBlob();if(b&&b.v===1&&b.s&&b.i&&b.c){const k=await pjKey(pw,b64d(b.s),b.n||PN);data=JSON.parse(TD.decode(await S.decrypt({name:'AES-GCM',iv:b64d(b.i),additionalData:PAAD},k,b64d(b.c))))}}catch(_){data=null}
+ if(!data||!Array.isArray(data.projects)){await sleep(260+Math.random()*300);openPad();return}
+ pjDraw(data)}
+const pjEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function pjInl(s){let t=pjEsc(s);const codes=[];
+ t=t.replace(/\x60([^\x60]+)\x60/g,(m,c)=>{codes.push(c);return '\u0000'+(codes.length-1)+'\u0000'});
+ t=t.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+ t=t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+ return t.replace(/\u0000(\d+)\u0000/g,(m,i)=>'<code>'+codes[+i]+'</code>')}
+function pjMd(src){const L=String(src||'').replace(/\r\n/g,'\n').split('\n'),out=[];let para=[],list=null;
+ const fp=()=>{if(para.length){out.push('<p>'+para.map(pjInl).join('<br>')+'</p>');para=[]}};
+ const fl=()=>{if(list){out.push('</'+list+'>');list=null}};
+ for(const raw of L){const ln=raw.replace(/\s+$/,'');let m;
+  if(!ln.trim()){fp();fl();continue}
+  if((m=ln.match(/^(#{1,6})\s+(.*)$/))){fp();fl();const h=Math.min(5,m[1].length+2);out.push('<h'+h+'>'+pjInl(m[2])+'</h'+h+'>');continue}
+  if(/^\s*(-{3,}|\*{3,})\s*$/.test(ln)){fp();fl();out.push('<hr>');continue}
+  if((m=ln.match(/^\s*[-*+]\s+(.*)$/))){fp();if(list!=='ul'){fl();out.push('<ul>');list='ul'}
+   const c=m[1].match(/^\[([ xX])\]\s*(.*)$/);if(c)out.push('<li class="ck"><input type="checkbox" disabled'+(c[1]==' '?'':' checked')+'>'+pjInl(c[2])+'</li>');else out.push('<li>'+pjInl(m[1])+'</li>');continue}
+  if((m=ln.match(/^\s*\d+[.)]\s+(.*)$/))){fp();if(list!=='ol'){fl();out.push('<ol>');list='ol'}out.push('<li>'+pjInl(m[1])+'</li>');continue}
+  fl();para.push(ln.trim())}
+ fp();fl();return out.join('')}
+function pjEl(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+let PJT=0;
+function pjDraw(D){const a=$('app');a.replaceChildren();a.className='pj';
+ const hd=pjEl('header'),hw=pjEl('div','hw'),br=pjEl('div','brand');br.innerHTML='<i><b></b><b></b><b></b></i>Memo';
+ hw.append(br,pjEl('div','sp'),pjEl('div','meta','프로젝트'));const lk=pjEl('button','sb','잠그기');lk.type='button';lk.onclick=()=>location.reload();hw.append(lk);hd.append(hw);
+ const w=pjEl('div','wrap'),tabs=pjEl('div','ptabs'),body=pjEl('div');tabs.setAttribute('role','tablist');w.append(tabs,body);
+ const P=D.projects,btns=[];
+ const sel=i=>{btns.forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-selected',i===j?'true':'false')});body.replaceChildren();const p=P[i]||{};
+  body.append(pjEl('h3','pt',p.title||''));
+  for(const s of p.sections||[]){const c=pjEl('section','card');c.append(pjEl('h2','',s.title||''));const m=pjEl('div','md');m.innerHTML=pjMd(s.body||'');c.append(m);body.append(c)}
+  const lg=(p.log||[]).slice().sort((x,y)=>String(y.d||'').localeCompare(String(x.d||'')));
+  const c=pjEl('section','card');c.append(pjEl('h2','','업데이트 기록'));
+  if(!lg.length)c.append(pjEl('div','emp','아직 기록이 없어'));else{const ul=pjEl('ul','plog');for(const g of lg){const li=pjEl('li');li.append(pjEl('b','',g.d||''),pjEl('span','',g.t||''));ul.append(li)}c.append(ul)}
+  body.append(c);window.scrollTo(0,0)};
+ P.forEach((p,i)=>{const b=pjEl('button','ptab',p.title||('프로젝트 '+(i+1)));b.type='button';b.setAttribute('role','tab');b.onclick=()=>sel(i);btns.push(b);tabs.append(b)});
+ if(!P.length)body.append(pjEl('div','emp','아직 프로젝트가 없어'));
+ w.append(pjEl('p','pinfo','5분 동안 아무것도 안 하면 자동으로 잠겨.'));
+ a.append(hd,w);if(P.length)sel(0);show('app');
+ PJT=Date.now();const bump=()=>{PJT=Date.now()};for(const ev of['pointerdown','keydown','scroll','touchstart','mousemove','input'])addEventListener(ev,bump,{passive:true});
+ setInterval(()=>{if(!$('app').classList.contains('hide')&&Date.now()-PJT>IDLE)location.reload()},10000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-PJT>IDLE)location.reload()})}
+$('pjb').onclick=pjAsk;
 
 $('ob').onclick=open_;$('pw').addEventListener('keydown',e=>{if(e.key=='Enter')open_()});$('sbtn').onclick=setupGo;$('rn').textContent=REP;
 boot();
