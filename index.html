@@ -121,7 +121,7 @@ const OWN=location.hostname.endsWith('.github.io')?location.hostname.split('.')[
 const S=crypto.subtle,TE=new TextEncoder(),TD=new TextDecoder();
 const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
 const b64e=b=>{const u=new Uint8Array(b);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
-const b64d=s=>Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0));
+const b64d=s=>{const t=atob(s.replace(/\s/g,'')),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u};
 const p2=n=>String(n).padStart(2,'0'),today=()=>{const n=new Date();return n.getFullYear()+'-'+p2(n.getMonth()+1)+'-'+p2(n.getDate())};
 const RSA={name:'RSA-OAEP',hash:'SHA-256'};
 let K=null,ROOT=[],ST=null;
@@ -322,6 +322,20 @@ function csCard(C){const c=pjEl('section','card');c.append(pjEl('h2','',C.label|
   catch(e){msg.textContent=e&&e.name==='OperationError'?'캐릭터 시트를 열지 못했어':((e&&e.message)||'캐릭터 시트를 열지 못했어')}
   finally{b.disabled=false}};
  l.append(b,links);c.append(l,msg);return c}
+function wt2Card(W){const c=pjEl('section','card');c.append(pjEl('h2','',W.label||'웹툰 콘티 2안 (88컷)'));
+ if(W.d)c.append(pjEl('small','fdt',W.d));
+ const l=pjEl('div','msl');const msg=pjEl('p','msm');
+ const b=pjEl('button','msr');b.type='button';b.append(pjEl('b','',W.label||'웹툰 콘티 2안 (88컷)'),pjEl('span','sp'),pjEl('small','','PDF 열기'));
+ const links=pjEl('div','msa hide');let url=null;
+ b.onclick=async()=>{if(url){window.open(url,'_blank');return}b.disabled=true;msg.textContent='웹툰 콘티 2안 여는 중…';
+  try{const blob=await msPdf(W.pdf);url=URL.createObjectURL(blob);
+   const o=pjEl('a','','PDF 열기');o.href=url;o.target='_blank';o.rel='noopener';
+   const d=pjEl('a','','PDF 저장');d.href=url;d.download='웹툰_콘티_2안.pdf';
+   links.append(o,d);links.classList.remove('hide');b.querySelector('small').textContent='열림';msg.textContent='웹툰 콘티 2안 준비됐어. 자동으로 안 열리면 아래 PDF 열기를 눌러 줘.';
+   window.open(url,'_blank')}
+  catch(e){msg.textContent=e&&e.name==='OperationError'?'웹툰 콘티 2안을 열지 못했어':((e&&e.message)||'웹툰 콘티 2안을 열지 못했어')}
+  finally{b.disabled=false}};
+ l.append(b,links);c.append(l,msg);return c}
 function pjPreview(src){const L=String(src||'').replace(/\r\n/g,'\n').split('\n');
  for(const raw of L){let t=raw.trim();if(!t||/^(-{3,}|\*{3,})$/.test(t))continue;
   t=t.replace(/^#{1,6}\s+/,'').replace(/^[-*+]\s+/,'').replace(/^\d+[.)]\s+/,'').replace(/^\[[ xX]\]\s+/,'').replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'$1').replace(/\*\*/g,'').replace(/`/g,'');
@@ -356,6 +370,7 @@ function pjDraw(D){const a=$('app');a.replaceChildren();a.className='pj';
    if(Array.isArray(D.ms)&&D.ms.length)files.push({d:(D.ms[0]&&D.ms[0].d)||'2026-12-27',ord:1,el:msCard(D.ms)});
    if(D.wt&&D.wt.pdf)files.push({d:D.wt.d||'2026-12-27',ord:D.wt.ord||2,el:wtCard(D.wt)});
    if(D.cs&&D.cs.pdf)files.push({d:D.cs.d||'2026-12-27',ord:D.cs.ord||3,el:csCard(D.cs)});
+   if(D.wt2&&D.wt2.pdf)files.push({d:D.wt2.d||'2026-12-28',ord:D.wt2.ord||4,el:wt2Card(D.wt2)});
    files.sort((x,y)=>String(y.d||'').localeCompare(String(x.d||''))||((y.ord||0)-(x.ord||0)));
    const title=body.querySelector('h3.pt');
    let ref=title?title.nextSibling:body.firstChild;
